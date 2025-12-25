@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <link rel="stylesheet" href="./components/style/main.css">
+    <title>💰 Gestor de Vendas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   
+</head>
+<body>
+    <div class="app-container">
+        <!-- Status Bar (simulada para mobile) -->
+        <div class="status-bar">
+            <div class="time" id="current-time">Silvério Oliveira</div>
+            <div 
+                <span>APP-GESTÃO</span>
+            </div>
+        </div>
+
+        <!-- Cabeçalho principal -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="app-title">
+                    <div class="app-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="app-title-text">
+                        <h1>Gestor de Vendas</h1>
+                        <p>Contabilidade e gestão de produtos</p>
+                    </div>
+                </div>
+                
+                <div class="summary-grid">
+                    <div class="summary-card active" data-summary="revenue">
+                        <div class="summary-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <span class="summary-value" id="total-revenue">MZN 0,00</span>
+                        <span class="summary-label">Receita Total</span>
+                    </div>
+                    
+                    <div class="summary-card" data-summary="profit">
+                        <div class="summary-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <span class="summary-value" id="total-profit">MZN 0,00</span>
+                        <span class="summary-label">Lucro Total</span>
+                    </div>
+                    
+                    <div class="summary-card" data-summary="cost">
+                        <div class="summary-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <span class="summary-value" id="total-cost">MZN 0,00</span>
+                        <span class="summary-label">Custo Total</span>
+                    </div>
+                    
+                    <div class="summary-card" data-summary="products">
+                        <div class="summary-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <span class="summary-value" id="total-products">0</span>
+                        <span class="summary-label">Produtos</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Conteúdo principal -->
+        <main class="main-content">
+            <!-- Seção: Dashboard -->
+            <section class="content-section active" id="dashboard-section">
+                <div class="quick-actions">
+                    <div class="action-card" id="add-product-btn">
+                        <div class="action-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <h3 class="action-title">Novo Produto</h3>
+                        <p class="action-desc">Adicionar novo item</p>
+                    </div>
+                    
+                    <div class="action-card" id="quick-sale-btn">
+                        <div class="action-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3 class="action-title">Venda Rápida</h3>
+                        <p class="action-desc">Registrar venda</p>
+                    </div>
+                    
+                    <div class="action-card" id="reports-btn">
+                        <div class="action-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h3 class="action-title">Relatórios</h3>
+                        <p class="action-desc">Ver análises</p>
+                    </div>
+                    
+                    <div class="action-card" id="export-btn">
+                        <div class="action-icon">
+                            <i class="fas fa-file-export"></i>
+                        </div>
+                        <h3 class="action-title">Exportar</h3>
+                        <p class="action-desc">Salvar dados</p>
+                    </div>
+                </div>
+                
+                <div class="recent-products">
+                    <h2 style="margin-bottom: 20px; font-size: 1.3rem; font-weight: 800; color: var(--dark);">
+                        <i class="fas fa-history" style="color: var(--primary); margin-right: 10px;"></i>
+                        Produtos Recentes
+                    </h2>
+                    <div id="recent-products-list">
+                        <!-- Produtos serão carregados aqui -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção: Produtos -->
+            <section class="content-section" id="products-section">
+                <div class="products-header" style="margin-bottom: 25px;">
+                    <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--dark);">
+                        <i class="fas fa-boxes" style="color: var(--primary); margin-right: 10px;"></i>
+                        Todos os Produtos
+                    </h2>
+                    <p style="color: var(--gray); margin-top: 5px;">Toque para ver detalhes ou editar</p>
+                </div>
+                
+                <div id="products-list" class="products-container">
+                    <!-- Lista de produtos será carregada aqui -->
+                </div>
+            </section>
+
+            <!-- Seção: Adicionar Produto -->
+            <section class="content-section" id="add-section">
+                <div class="form-container">
+                    <div class="form-header">
+                        <div class="form-header-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <h2 class="form-title">Adicionar Produto</h2>
+                    </div>
+                    
+                    <form id="product-form">
+                        <div class="form-group">
+                            <label for="product-name">
+                                <i class="fas fa-box"></i> Nome do Produto
+                            </label>
+                            <input type="text" id="product-name" class="form-input" placeholder="Ex: Camiseta Premium" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="product-cost">
+                                    <i class="fas fa-money-bill"></i> Custo (MZN)
+                                </label>
+                                <input type="number" id="product-cost" class="form-input" min="0" step="0.01" placeholder="15.90" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="product-price">
+                                    <i class="fas fa-tag"></i> Preço (MZN)
+                                </label>
+                                <input type="number" id="product-price" class="form-input" min="0" step="0.01" placeholder="29.90" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="product-quantity">
+                                <i class="fas fa-layer-group"></i> Quantidade
+                            </label>
+                            <input type="number" id="product-quantity" class="form-input" min="1" value="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="product-category">
+                                <i class="fas fa-folder"></i> Categoria
+                            </label>
+                            <select id="product-category" class="form-input">
+                                <option value="vestuario">Vestuário</option>
+                                <option value="eletronicos">Eletrônicos</option>
+                                <option value="alimentos">Alimentos</option>
+                                <option value="moveis">Móveis</option>
+                                <option value="outros">Outros</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="action-btn modal-btn-primary" style="width: 100%; margin-top: 20px;">
+                            <i class="fas fa-save"></i> Salvar Produto
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Seção: Estatísticas -->
+            <section class="content-section" id="stats-section">
+                <div class="form-container">
+                    <div class="form-header">
+                        <div class="form-header-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h2 class="form-title">Estatísticas</h2>
+                    </div>
+                    
+                    <div id="stats-content">
+                        <!-- Conteúdo estatístico será gerado aqui -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Navegação inferior -->
+        <nav class="bottom-nav">
+            <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                <i class="nav-icon fas fa-home"></i>
+                <span class="nav-label">Início</span>
+            </a>
+            <a href="#products" class="nav-item" data-section="products">
+                <i class="nav-icon fas fa-boxes"></i>
+                <span class="nav-label">Produtos</span>
+            </a>
+            <a href="#add" class="nav-item" data-section="add">
+                <i class="nav-icon fas fa-plus-circle"></i>
+                <span class="nav-label">Adicionar</span>
+            </a>
+            <a href="#stats" class="nav-item" data-section="stats">
+                <i class="nav-icon fas fa-chart-pie"></i>
+                <span class="nav-label">Estatísticas</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Modal para confirmações -->
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon" id="modal-icon">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <h2 class="modal-title" id="modal-title">Confirmar ação</h2>
+            </div>
+            <div class="modal-body" id="modal-body">
+                Tem certeza que deseja realizar esta ação?
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-secondary" id="modal-cancel">
+                    Cancelar
+                </button>
+                <button class="modal-btn modal-btn-primary" id="modal-confirm">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <div class="toast-icon" id="toast-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="toast-message" id="toast-message">Operação realizada com sucesso!</div>
+        </div>
+    </div>
+
+    <!-- Área para gestos de swipe -->
+    <div class="swipe-area" id="swipe-area"></div>
+    <script src="./components/js/script.js"></script>
+</body>
+</html>
